@@ -24,7 +24,7 @@ framework that landed in Orca 51.
 
 ## Status
 
-**0.3.0**, November 2026. Runs on stock upstream Orca built from
+**0.3.1**, December 2026. Runs on stock upstream Orca built from
 the main branch; no patched Orca build is needed any more. Working and
 stable on the author's setup (Gentoo, MATE, X11, Voxin TTS).
 Earlier versions were verified against:

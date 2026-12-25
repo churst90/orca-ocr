@@ -254,16 +254,16 @@ class OcrExtension(Extension):
 
     def _activate_mode_keys(self) -> bool:
         manager = command_manager.get_manager()
-        manager.set_group_suspended(self._MODE_GROUP, False)
+        manager.set_group_suspended(self._MODE_GROUP, suspended=False)
         if manager.set_modal_handler(self):
             return True
-        manager.set_group_suspended(self._MODE_GROUP, True)
+        manager.set_group_suspended(self._MODE_GROUP, suspended=True)
         return False
 
     def _deactivate_mode_keys(self) -> None:
         manager = command_manager.get_manager()
         manager.clear_modal_handler(self)
-        manager.set_group_suspended(self._MODE_GROUP, True)
+        manager.set_group_suspended(self._MODE_GROUP, suspended=True)
 
     def _mode_key_for_event(self, event) -> str | None:
         """Returns the name of the method bound to event in OCR mode, or None."""
@@ -302,7 +302,7 @@ class OcrExtension(Extension):
         try:
             rect = Atspi.Component.get_extents(window, Atspi.CoordType.SCREEN)
         except GLib.Error as error:
-            debug.print_message(debug.LEVEL_INFO, f"OCR: get_extents failed: {error}", True)
+            debug.print_message(debug.LEVEL_INFO, f"OCR: get_extents failed: {error}", timestamp=True)
             return None
         return (int(rect.x), int(rect.y), int(rect.width), int(rect.height))
 
@@ -630,7 +630,7 @@ class OcrExtension(Extension):
                 screen_x, screen_y, "b1c" if button == "left" else "b3c",
             )
         except GLib.Error as error:
-            debug.print_message(debug.LEVEL_INFO, f"OCR: mouse event failed: {error}", True)
+            debug.print_message(debug.LEVEL_INFO, f"OCR: mouse event failed: {error}", timestamp=True)
             ok = False
         if not ok:
             self._say(f"OCR: {verb.lower()} did not reach the window.")

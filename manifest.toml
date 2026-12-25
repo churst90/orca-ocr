@@ -1,7 +1,7 @@
 [extension]
 name = "ocr"
 display-name = "OCR (Optical Character Recognition)"
-version = "0.3.0"
+version = "0.3.1"
 author = "Cody Hurst <codythurst@gmail.com>"
 license = "LGPL-2.1-or-later"
 url = "https://github.com/churst90/orca-ocr"

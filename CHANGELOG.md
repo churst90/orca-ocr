@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.1 — 2026-12-25
+
+Works on current Orca main again (tested on commit 2e731f712).
+
+- Orca made several arguments keyword-only. OCR passed two of them
+  positionally: `suspended` to `set_group_suspended` and `timestamp` to
+  `debug.print_message`. The first broke OCR mode: after recognizing a
+  window, entering result navigation raised TypeError, so you could not
+  move through the text. The second turned an error log into a second
+  error. Both are now passed by name, which older Orcas accept too.
+
 ## 0.3.0 — 2026-11-17
 
 Runs on stock upstream Orca (51.x); the orca-perf fork is no longer needed.
